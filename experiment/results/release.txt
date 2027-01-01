@@ -1,0 +1,5 @@
+term 1972 2099 N 3072 days 3072 seconds 3071 minutes 3072 improved 3072 all displays vs direct DE442 3072 max difference us 29.0
+term 2026 2099 N 1776 days 1776 seconds 1775 minutes 1776 improved 1776 all displays vs direct DE442 1776 max difference us 29.0
+moon 1972 2099 N 1583 days 1583 seconds 1582 minutes 1583 improved 1583 all displays vs direct DE442 1583 max difference us 37.0
+moon 2026 2099 N 915 days 915 seconds 915 minutes 915 improved 915 all displays vs direct DE442 915 max difference us 37.0
+Passed standalone zipapp reproduction

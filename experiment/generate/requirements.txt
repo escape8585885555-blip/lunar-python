@@ -1,0 +1,6 @@
+numpy==2.3.2
+pyerfa==2.0.1.5
+jplephem==2.23
+skyfield==1.53
+sgp4==2.25
+certifi==2025.8.3

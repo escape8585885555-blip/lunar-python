@@ -1,0 +1,49 @@
+test7 k 323 angle 165 event 白露 query lunar 2012 9 1 solar 2012-10-15 anchor 2012 key 白露 slot 18
+TT old 2012-09-07 05:30:07.710528 TT model 2012-09-07 05:30:07.418043 ΔT old(s) +67.176190 TT-UTC(s) +67.184000
+base    2012-09-07 13:29:00.534338 JD→sec 2012-09-07 13:29:01 raw→min 2012-09-07 13:29 shift +0.000000 vs_ref +0.300544
+sync    2012-09-07 13:29:00.847959 JD→sec 2012-09-07 13:29:01 raw→min 2012-09-07 13:29 shift +0.313621 vs_ref +0.614165
+refine  2012-09-07 13:29:00.540381 JD→sec 2012-09-07 13:29:01 raw→min 2012-09-07 13:29 shift +0.006043 vs_ref +0.306587
+clock   2012-09-07 13:29:00.526528 JD→sec 2012-09-07 13:29:01 raw→min 2012-09-07 13:29 shift -0.007810 vs_ref +0.292734
+model   2012-09-07 13:29:00.241853 JD→sec 2012-09-07 13:29:00 raw→min 2012-09-07 13:29 shift -0.292485 vs_ref +0.008059
+full    2012-09-07 13:29:00.234043 JD→sec 2012-09-07 13:29:00 raw→min 2012-09-07 13:29 shift -0.300295 vs_ref +0.000249
+ref     2012-09-07 13:29:00.233794 JD→sec 2012-09-07 13:29:00 raw→min 2012-09-07 13:29 shift -0.300544 vs_ref +0.000000
+delta_clock_s -0.007810 delta_root_s -0.292485 sum_s -0.300295 JD_loss_s +0.000002 sec_threshold_margin_s +0.265957
+legacy sec window to ref lower bound (s) 0.266206
+all rounded minutes agree True
+test2 k 570 angle 270 event 冬至 query lunar 2023 6 1 solar 2023-07-18 anchor 2023 key 冬至 slot 1
+TT old 2022-12-21 21:49:21.661236 TT model 2022-12-21 21:49:22.212265 ΔT old(s) +69.453222 TT-UTC(s) +69.184000
+base    2022-12-22 05:48:12.208014 JD→sec 2022-12-22 05:48:12 raw→min 2022-12-22 05:48 shift +0.000000 vs_ref -0.819779
+sync    2022-12-22 05:48:12.452527 JD→sec 2022-12-22 05:48:12 raw→min 2022-12-22 05:48 shift +0.244513 vs_ref -0.575266
+refine  2022-12-22 05:48:12.193248 JD→sec 2022-12-22 05:48:12 raw→min 2022-12-22 05:48 shift -0.014766 vs_ref -0.834545
+clock   2022-12-22 05:48:12.477236 JD→sec 2022-12-22 05:48:12 raw→min 2022-12-22 05:48 shift +0.269222 vs_ref -0.550557
+model   2022-12-22 05:48:12.759043 JD→sec 2022-12-22 05:48:13 raw→min 2022-12-22 05:48 shift +0.551029 vs_ref -0.268750
+full    2022-12-22 05:48:13.028265 JD→sec 2022-12-22 05:48:13 raw→min 2022-12-22 05:48 shift +0.820251 vs_ref +0.000472
+ref     2022-12-22 05:48:13.027793 JD→sec 2022-12-22 05:48:13 raw→min 2022-12-22 05:48 shift +0.819779 vs_ref +0.000000
+delta_clock_s +0.269222 delta_root_s +0.551029 sum_s +0.820251 JD_loss_s +0.000009 sec_threshold_margin_s +0.471735
+legacy sec window to ref lower bound (s) 0.527793
+all rounded minutes agree True
+test3 k 629 angle 75 event 芒种 query lunar 2025 6 1 solar 2025-06-25 anchor 2025 key 芒种 slot 12
+TT old 2025-06-05 09:57:41.064814 TT model 2025-06-05 09:57:40.356672 ΔT old(s) +69.031448 TT-UTC(s) +69.184000
+base    2025-06-05 17:56:32.033366 JD→sec 2025-06-05 17:56:32 raw→min 2025-06-05 17:57 shift +0.000000 vs_ref +0.861265
+sync    2025-06-05 17:56:31.939815 JD→sec 2025-06-05 17:56:32 raw→min 2025-06-05 17:57 shift -0.093551 vs_ref +0.767714
+refine  2025-06-05 17:56:32.043614 JD→sec 2025-06-05 17:56:32 raw→min 2025-06-05 17:57 shift +0.010248 vs_ref +0.871513
+clock   2025-06-05 17:56:31.880814 JD→sec 2025-06-05 17:56:32 raw→min 2025-06-05 17:57 shift -0.152552 vs_ref +0.708713
+model   2025-06-05 17:56:31.325224 JD→sec 2025-06-05 17:56:31 raw→min 2025-06-05 17:57 shift -0.708142 vs_ref +0.153123
+full    2025-06-05 17:56:31.172672 JD→sec 2025-06-05 17:56:31 raw→min 2025-06-05 17:57 shift -0.860694 vs_ref +0.000571
+ref     2025-06-05 17:56:31.172101 JD→sec 2025-06-05 17:56:31 raw→min 2025-06-05 17:57 shift -0.861265 vs_ref +0.000000
+delta_clock_s -0.152552 delta_root_s -0.708142 sum_s -0.860694 JD_loss_s -0.000011 sec_threshold_margin_s +0.327328
+legacy sec window to ref lower bound (s) 0.327899
+all rounded minutes agree True
+test8 k 1241 angle 255 event 大雪 query lunar 2050 12 1 solar 2051-01-13 anchor 2051 key DA_XUE slot 0
+TT old 2050-12-06 22:43:06.779221 TT model 2050-12-06 22:43:07.695816 ΔT old(s) +73.056766 TT-UTC(s) +69.184000
+base    2050-12-07 06:41:53.722455 JD→sec 2050-12-07 06:41:54 raw→min 2050-12-07 06:42 shift +0.000000 vs_ref -4.788550
+sync    2050-12-07 06:41:53.722455 JD→sec 2050-12-07 06:41:54 raw→min 2050-12-07 06:42 shift +0.000000 vs_ref -4.788550
+refine  2050-12-07 06:41:53.722668 JD→sec 2050-12-07 06:41:54 raw→min 2050-12-07 06:42 shift +0.000213 vs_ref -4.788337
+clock   2050-12-07 06:41:57.595221 JD→sec 2050-12-07 06:41:58 raw→min 2050-12-07 06:42 shift +3.872766 vs_ref -0.915784
+model   2050-12-07 06:41:54.639050 JD→sec 2050-12-07 06:41:55 raw→min 2050-12-07 06:42 shift +0.916595 vs_ref -3.871955
+full    2050-12-07 06:41:58.511816 JD→sec 2050-12-07 06:41:59 raw→min 2050-12-07 06:42 shift +4.789361 vs_ref +0.000811
+ref     2050-12-07 06:41:58.511005 JD→sec 2050-12-07 06:41:59 raw→min 2050-12-07 06:42 shift +4.788550 vs_ref +0.000000
+delta_clock_s +3.872766 delta_root_s +0.916595 sum_s +4.789361 JD_loss_s -0.000020 sec_threshold_margin_s +0.011816
+legacy sec window to ref lower bound (s) 4.011005
+all rounded minutes agree True
+1972-2099 carry 59.5+ verified for old/full [32, 32] refining old model changes this many second displays 80

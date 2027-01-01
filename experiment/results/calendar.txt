@@ -1,0 +1,9 @@
+dates 46752 changed 30 [datetime.date(2097, 8, 7)] [datetime.date(2097, 9, 5)]
+leap starts identical True
+rebuilt lunar days 46392
+roundtrips 46752
+display 1972 2011 960 sec, raw minute, double minute, truncated minute, old second now wrong, old double minute now wrong 960 960 951 495 0 4
+display 2012 2026 360 sec, raw minute, double minute, truncated minute, old second now wrong, old double minute now wrong 359 360 355 192 0 0
+display 2026 2099 1776 sec, raw minute, double minute, truncated minute, old second now wrong, old double minute now wrong 1775 1776 1765 866 0 7
+display 2027 2099 1752 sec, raw minute, double minute, truncated minute, old second now wrong, old double minute now wrong 1752 1752 1741 855 0 7
+display 1972 2099 3072 sec, raw minute, double minute, truncated minute, old second now wrong, old double minute now wrong 3071 3072 3047 1542 0 11

@@ -1,0 +1,4 @@
+python 3.12.16 import_sec 0.0192 cold_full_range_sec 0.4221
+months 1571 leap 47 dates 1972-12-06 2099-12-11 roundtrips 46392
+UTC offsets 28 boundaries checked, direct rounding and out of range checks passed
+computed CSV e3ea6d76eb9f27c9f7333ffff39d04cd31e18776845cd3578c3ec01085f1dfd6

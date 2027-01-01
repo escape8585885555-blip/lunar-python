@@ -1,0 +1,7 @@
+days 2012-09-07 getCurrentJieQi 2012-09-07 12:00:00 getCurrentJie 2012-09-07 13:29:01 getCurrentQi None
+days 2022-12-22 getCurrentJieQi 2022-12-22 12:00:00 getCurrentJie None getCurrentQi 2022-12-22 05:48:12
+days 2025-06-05 getCurrentJieQi 2025-06-05 12:00:00 getCurrentJie 2025-06-05 17:56:32 getCurrentQi None
+days 2050-12-07 getCurrentJieQi 2050-12-07 12:00:00 getCurrentJie 2050-12-07 06:41:54 getCurrentQi None
+days day-before 2026-04-04 02:39:59 gender,sect1,sect2,jie,pillars [1, '2026-08-04 02:39:59', '2026-08-04 04:39:59', '清明', ['丙午', '辛卯', '戊申', '癸丑']]
+days 2084-03-19 calcQi 2084-03-20 getJieQi 春分 getCurrentQi 2084-03-19 23:59:30
+days 2084-03-20 calcQi 2084-03-20 getJieQi  getCurrentQi None

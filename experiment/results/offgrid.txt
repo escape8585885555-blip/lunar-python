@@ -1,0 +1,2 @@
+solar 4096 off-grid equivalent microseconds 5.133371730702691 24.06229032203555
+moon 4096 off-grid equivalent microseconds 7.5049415986664165 36.56941044027917

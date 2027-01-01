@@ -1,0 +1,5 @@
+Successfully installed certifi-2025.8.3 jplephem-2.23 numpy-2.3.2 pyerfa-2.0.1.5 sgp4-2.25 skyfield-1.53
+solar reconstructed SHA-256 ab21293f6f9a8bad6e2990df954756f3d6c40d283f05887b558e1799401af22b
+moon reconstructed SHA-256 612e3bb36fee31f120ade707b4ab8a20619ce03ae0f16988a70d3ad600139896
+rechecked term 3072
+rechecked moon 1583

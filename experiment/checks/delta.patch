@@ -1,0 +1,55 @@
+diff --git a/lunar_python/util/ShouXingUtil.py b/lunar_python/util/ShouXingUtil.py
+index fd4eb74..2db3550 100644
+--- a/lunar_python/util/ShouXingUtil.py
++++ b/lunar_python/util/ShouXingUtil.py
+@@ -48,16 +48,17 @@ class ShouXingUtil:
+         1980, 51.0, 1.29, -0.026, 0.0032,
+         2000, 63.87, 0.1, 0, 0,
+         2005, 64.7, 0.21, 0, 0,
+-        2012, 66.8, 0.22, 0, 0,
+-        2016, 68.1024, 0.5456, -0.0542, -0.001172,
+-        2020, 69.3612, 0.0422, -0.0502, 0.006216,
+-        2024, 69.1752, -0.0335, -0.0048, 0.000811,
+-        2028, 69.0206, -0.0275, 0.0055, -0.000014,
+-        2032, 68.9981, 0.0163, 0.0054, 0.000006,
+-        2036, 69.1498, 0.0599, 0.0053, 0.000026,
+-        2040, 69.4751, 0.1035, 0.0051, 0.000046,
+-        2044, 69.9737, 0.1469, 0.0050, 0.000066,
+-        2048, 70.6451, 0.1903, 0.0049, 0.000085,
++        # 2012 至 2050 年按各段归一化至 0～10，采用 https://github.com/sxwnl/sxwnl/pull/14 的默认系数。
++        2012, 66.8, 0.000000000, 0.0231260896, -0.00101020896,
++        2016, 68.1024, 0.222898778, -0.0097051303, 0.00000032525,
++        2020, 69.3612, 0.030080139, -0.0124264083, 0.00075583944,
++        2024, 69.1752, -0.007079642, -0.0025838298, 0.00017457940,
++        2028, 69.0206, -0.010977560, 0.0008750192, -0.00000022632,
++        2032, 68.9981, 0.006482523, 0.0008660563, 0.00000026914,
++        2036, 69.1498, 0.023831419, 0.0008732699, -0.00000034118,
++        2040, 69.4751, 0.041208113, 0.0008647617, 0.00000004270,
++        2044, 69.9737, 0.058501589, 0.0008636331, 0.00000002080,
++        2048, 70.6451, 0.037885233, 0.0002207234, -0.00000032467,
+         2050, 71.0457
+     )
+     __XL0 = (
+diff --git a/test/ShouXingUtilTest.py b/test/ShouXingUtilTest.py
+new file mode 100644
+index 0000000..f027214
+--- /dev/null
++++ b/test/ShouXingUtilTest.py
+@@ -0,0 +1,17 @@
++# -*- coding: utf-8 -*-
++import unittest
++from lunar_python.util import ShouXingUtil
++
++
++class ShouXingUtilTest(unittest.TestCase):
++    def test_delta_t_continuity(self):
++        # 以秒为单位检查各段左极限与下一段起点，包括 2050 年的外推起点。
++        for year in (2016, 2020, 2024, 2028, 2032, 2036, 2040, 2044, 2048, 2050):
++            with self.subTest(year=year):
++                self.assertAlmostEqual(ShouXingUtil.dtCalc(year - 1e-7),
++                                       ShouXingUtil.dtCalc(year), delta=1e-6)
++
++    def test_delta_t_midpoints(self):
++        # 寿星默认系数在 t=5 的值，分别覆盖四年段和两年段。
++        self.assertAlmostEqual(68.97430629, ShouXingUtil.dtCalc(2018))
++        self.assertAlmostEqual(70.84000367, ShouXingUtil.dtCalc(2049))
