@@ -1,0 +1,37 @@
+name: Delta T continuity and calendar regression
+on:
+  push:
+    branches: [ci/delta-t-segments]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, python: '3.8' }
+          - { os: ubuntu-latest, python: '3.12' }
+          - { os: ubuntu-latest, python: '3.14' }
+          - { os: windows-latest, python: '3.12' }
+          - { os: macos-26-intel, python: '3.12' }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 057a49b1eb31720fc45e9278e6fa51b0aac3d1d5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify revision and run all tests
+        run: |
+          git rev-parse HEAD
+          python -c "import unittest; assert unittest.defaultTestLoader.discover('test',pattern='*Test.py').countTestCases() == 250"
+          python -m unittest discover -s test -p "*Test.py"
+      - name: Build wheel and check the installed package
+        run: |
+          python -m pip wheel --no-deps -w dist .
+          python -m pip install --no-index --find-links=dist lunar_python
+          python -I -c "from lunar_python.util import ShouXingUtil as S; assert abs(S.dtCalc(2020)-S.dtCalc(2020-1e-7))<1e-6; assert abs(S.dtCalc(2018)-68.97430628875)<1e-8"
