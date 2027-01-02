@@ -1,0 +1,77 @@
+name: Check new moon precision and calendar compatibility
+on:
+  push:
+    branches: [ci/new-moon-precision]
+permissions:
+  contents: read
+jobs:
+  calendar:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, python: '3.8' }
+          - { os: ubuntu-latest, python: '3.12' }
+          - { os: ubuntu-latest, python: '3.14' }
+          - { os: windows-latest, python: '3.12' }
+          - { os: macos-26-intel, python: '3.12' }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 6e2f35c365bb6ef2bf1785cd3a819c95463d586a
+          persist-credentials: false
+          path: proposed
+          fetch-depth: 3
+      - uses: actions/checkout@v6
+        with:
+          ref: 399cb9d759eb5d85df734adef15c9aac9b2a29fb
+          persist-credentials: false
+          path: evidence
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify PR head and run all original tests
+        working-directory: proposed
+        run: |
+          git rev-parse HEAD
+          git diff --stat HEAD~2 HEAD
+          python -c "import unittest; assert unittest.defaultTestLoader.discover('test',pattern='*Test.py').countTestCases()==248"
+          python -m unittest discover -s test -p "*Test.py"
+      - name: Compare 9040 longitude values and 1583 new moon times
+        shell: python
+        run: |
+          import csv, importlib.util, math, statistics, subprocess, sys
+          from datetime import datetime
+          from pathlib import Path
+          head = subprocess.check_output(['git','-C','proposed','rev-parse','HEAD'],text=True).strip()
+          assert head == '6e2f35c365bb6ef2bf1785cd3a819c95463d586a'
+          src = 'lunar_python/util/ShouXingUtil.py'
+          assert subprocess.check_output(['git','-C','proposed','diff','--name-only','HEAD~2','HEAD'],text=True).strip() == src
+          spec = importlib.util.spec_from_file_location('before', Path('evidence')/src)
+          old = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(old)
+          sys.path.insert(0,str(Path('proposed').resolve()))
+          from lunar_python.util import ShouXingUtil as S
+          for t in (-44.,-20.,-.5,0.,.01,9.999999,10.,10.001,20.,30.):
+              for n in range(-2,450):
+                  for name in ('eLon','mLon'):
+                      assert getattr(old.ShouXingUtil,name)(t,n) == getattr(S,name)(t,n)
+          epoch = datetime(2000,1,1,12)
+          errors = []
+          with open('evidence/new-moon/results/core_rows.csv',encoding='utf-8') as f:
+              for r in csv.DictReader(f):
+                  w = int(r['k'])*2*math.pi
+                  tt = (datetime.fromisoformat(r['ref_tt'])-epoch).total_seconds()/86400
+                  sec = (S.msaLonT(w)*36525-tt)*86400
+                  assert abs(sec-float(r['full_last'])) < .0001, (w,sec)
+                  errors.append(abs(sec))
+          assert len(errors)==1583 and statistics.mean(errors)<.169 and max(errors)<.722
+          print('9040 matches. TT events, MAE and maximum in seconds:',len(errors),statistics.mean(errors),max(errors))
+      - name: Build wheel and check the installed package
+        working-directory: proposed
+        run: |
+          python -m pip wheel --no-deps -w dist .
+          python -m pip install --no-index --find-links=dist lunar_python
+          python -I -c "from lunar_python import Solar; assert Solar.fromYmd(2024,2,10).getLunar().getDay()==1"
