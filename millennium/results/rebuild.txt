@@ -1,0 +1,9 @@
+Successfully installed certifi-2025.8.3 jplephem-2.23 numpy-2.3.2 pyerfa-2.0.1.5 sgp4-2.25 skyfield-1.53
+solar 028abeb2327d9bd35ebaf20aa447de7227c6d64293e9b239ac4bab0f9d9f5127
+moon 2f431214948496e190f6384013d6a203cc2c51ef9760c580ca49b7959f593906
+reference excerpt.csv 36405 0.0
+reference ind-full.csv 36405 0.0
+reference ind-de440.csv 22658 0.0
+reference de442s.csv 2655 0.0
+False 24024 failures 0 0 largest linearized time difference ms 0.546366989192686
+True 12381 failures 0 0 largest linearized time difference ms 0.6161030897366112
