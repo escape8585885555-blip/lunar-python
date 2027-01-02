@@ -1,0 +1,9 @@
+extra.bin 3000 f75bde60ace4f7667254976df11c22fd423b8278dba308c3f3250e8ebc5fbddd
+original median us 158.738 median paired ratio 1.0
+one_line median us 187.649 median paired ratio 1.1809
+original median us 158.004 median paired ratio 1.0
+stream median us 147.676 median paired ratio 0.9356
+Grouped tuple bytes 87824
+original median us 158.177 median paired ratio 1.0
+packed median us 123.055 median paired ratio 0.7787
+extra median us 146.341 median paired ratio 0.927

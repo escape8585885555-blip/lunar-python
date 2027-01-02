@@ -1,0 +1,6 @@
+stream 9040 exact longitude comparisons
+packed 9040 exact longitude comparisons
+original 248 OK, 52 distinct calls, calendar SHA256 f36bea247402d18039977d9716c90f6c0feb64eb84d8807b0db858922b76be6a
+stream 248 OK, 52 distinct calls, calendar SHA256 f36bea247402d18039977d9716c90f6c0feb64eb84d8807b0db858922b76be6a
+packed 248 OK, 52 distinct calls, calendar SHA256 f36bea247402d18039977d9716c90f6c0feb64eb84d8807b0db858922b76be6a
+extra 248 OK, 52 distinct calls, calendar SHA256 f36bea247402d18039977d9716c90f6c0feb64eb84d8807b0db858922b76be6a

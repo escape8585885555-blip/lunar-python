@@ -1,0 +1,7 @@
+group,model,n,mean_abs_s,max_abs_s,closer,farther,second_match,second_gain,second_loss,minute_match,minute_gain,minute_loss
+all,original,1583,0.34786429,1.80798029,0,0,1048,0,0,1575,0,0
+all,full_last,1583,0.1680052,0.72090172,1188,395,1304,342,86,1579,4,0
+all,full_plus_300,1583,0.09607172,0.45801181,1345,238,1432,441,57,1580,7,2
+near,original,52,0.40654428,1.18452212,0,0,33,0,0,52,0,0
+near,full_last,52,0.14787697,0.61316178,44,8,41,12,4,52,0,0
+near,full_plus_300,52,0.0854858,0.34619953,47,5,49,17,1,52,0,0

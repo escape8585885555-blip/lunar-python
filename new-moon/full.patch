@@ -1,0 +1,113 @@
+--- a/lunar_python/util/ShouXingUtil.py
++++ b/lunar_python/util/ShouXingUtil.py
+@@ -1,5 +1,16 @@
+ # -*- coding: utf-8 -*-
+ from math import sin, cos, floor
++
++
++def _terms(values, width):
++    # Each group stores one amplitude and the coefficients of its phase.
++    it = iter(values)
++    return tuple(zip(*[it] * width))
++
++
++def _earth_longitude_terms(table):
++    # The first seven offsets delimit the six orders of the longitude series.
++    return tuple(_terms(table[a:b], 3) for a, b in zip(table[1:7], table[2:8]))
+ 
+ 
+ class ShouXingUtil:
+@@ -286,6 +297,9 @@
+         (0.00001200, 1.041, -2.3012, 1.52, 25, -0.1, 0.00000170, 0.31, -0.711, 0, 0, 0)
+     )
+ 
++    __EARTH_LONGITUDE = _earth_longitude_terms(__XL0)
++    __MOON_LONGITUDE = tuple(_terms(row, 6) for row in __XL1)
++
+     @staticmethod
+     def __decode(s):
+         o = "0000000000"
+@@ -386,25 +400,17 @@
+         t /= 10
+         v = 0
+         tn = 1
+-        pn = 1
+-        m0 = ShouXingUtil.__XL0[pn + 1] - ShouXingUtil.__XL0[pn]
+-        for i in range(0, 6):
+-            n1 = int(ShouXingUtil.__XL0[pn + i])
+-            n2 = int(ShouXingUtil.__XL0[pn + 1 + i])
+-            n0 = n2 - n1
+-            if n0 == 0:
+-                continue
+-            if n < 0:
+-                m = n2
+-            else:
+-                m = int(3 * n * n0 / m0 + 0.5) + n1
+-                if i != 0:
+-                    m += 3
+-                if m > n2:
+-                    m = n2
++        orders = ShouXingUtil.__EARTH_LONGITUDE
++        for i, terms in enumerate(orders):
++            if n >= 0:
++                # Preserve the original rounding in flat coefficient units.
++                count = int(3 * n * len(terms) / len(orders[0]) + 0.5)
++                if i:
++                    count += 3
++                terms = terms[:(count + 2) // 3]
+             c = 0
+-            for j in range(n1, m, 3):
+-                c += ShouXingUtil.__XL0[j] * cos(ShouXingUtil.__XL0[j + 1] + t * ShouXingUtil.__XL0[j + 2])
++            for amp, phase, rate in terms:
++                c += amp * cos(phase + t * rate)
+             v += c * tn
+             tn *= t
+         v /= ShouXingUtil.__XL0[0]
+@@ -415,8 +421,7 @@
+ 
+     @staticmethod
+     def mLon(t, n):
+-        ob = ShouXingUtil.__XL1
+-        obl = len(ob[0])
++        ob = ShouXingUtil.__MOON_LONGITUDE
+         tn = 1
+         v = 0
+         t2 = t * t
+@@ -432,20 +437,15 @@
+         t3 /= 1e8
+         t4 /= 1e8
+ 
+-        n *= 6
+-        if n < 0:
+-            n = obl
+-        for i in range(len(ob)):
+-            f = ob[i]
+-            size = len(f)
+-            m = int(n * size / obl + 0.5)
+-            if i > 0:
+-                m += 6
+-            if m >= size:
+-                m = size
++        for i, terms in enumerate(ob):
++            if n >= 0:
++                count = int(6 * n * len(terms) / len(ob[0]) + 0.5)
++                if i:
++                    count += 6
++                terms = terms[:(count + 5) // 6]
+             c = 0
+-            for j in range(0, m, 6):
+-                c += f[j] * cos(f[j + 1] + t * f[j + 2] + t2 * f[j + 3] + t3 * f[j + 4] + t4 * f[j + 5])
++            for amp, phase, rate, q2, q3, q4 in terms:
++                c += amp * cos(phase + t * rate + t2 * q2 + t3 * q3 + t4 * q4)
+             v += c * tn
+             tn *= t
+         v /= ShouXingUtil.SECOND_PER_RAD
+@@ -523,7 +523,7 @@
+         t += (w - ShouXingUtil.msaLon(t, 3, 3)) / v
+         v = ShouXingUtil.mv(t) - ShouXingUtil.ev(t)
+         t += (w - ShouXingUtil.msaLon(t, 20, 10)) / v
+-        t += (w - ShouXingUtil.msaLon(t, -1, 60)) / v
++        t += (w - ShouXingUtil.msaLon(t, -1, -1)) / v
+         return t
+ 
+     @staticmethod
